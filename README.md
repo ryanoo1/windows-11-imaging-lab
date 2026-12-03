@@ -2,6 +2,8 @@
 
 I wanted to see if I could take a Windows 11 installation from one VM, put it on a second blank VM, and keep a file I created before Sysprep. All four partitions were restored. Windows booted on the second VM, and my proof file was still there.
 
+[Read my full lab notes with screenshots (62-page PDF)](Windows-11-Imaging-Original-Walkthrough-Redacted.pdf)
+
 **Setup:** VirtualBox, Windows 11 Pro, Sysprep, Rescuezilla, and a USB drive. I used two VMs: one to prepare the image and a blank one to test the restore.
 
 ## 1. Prepare the first VM
