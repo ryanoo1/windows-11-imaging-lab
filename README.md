@@ -1,5 +1,18 @@
 # Windows 11 imaging and restore lab
 
+```mermaid
+flowchart TD
+    subgraph host["VirtualBox host PC"]
+        source["Source VM · Windows 11 Pro"]
+        target["RestorePC · blank virtual disk"]
+        copy["Second copy on host drive"]
+    end
+    usb["USB drive · Rescuezilla disk image"]
+    source -->|"Generalize with Sysprep, then capture"| usb
+    usb -->|"Restore all four partitions"| target
+    usb -->|"Copy before checking USB"| copy
+```
+
 I wanted to see if I could take a Windows 11 installation from one VM, put it on a second blank VM, and keep a file I created before Sysprep. All four partitions were restored. Windows booted on the second VM, and my proof file was still there.
 
 [Read my full lab notes with screenshots (62-page PDF)](Windows-11-Imaging-Original-Walkthrough-Redacted.pdf)
@@ -37,3 +50,12 @@ I booted the second VM from its restored disk. Windows started, and I named the 
 ![The original proof.txt open in Notepad on the restored Windows VM](images/restored-proof.png)
 
 **Proof.txt is still here. Everything worked!**
+
+## Lessons learned
+
+- I mounted the Rescuezilla ISO and restarted the first VM. It went right back into Windows. I had to open Boot Manager and select the virtual DVD drive myself. I checked that I could get back to that menu before I ran Sysprep.
+- Rescuezilla could verify three partition images. For the 16 MB raw partition it said verification was unsupported. Restoring onto a separate blank VM gave me a way to test the part I actually cared about: could I boot Windows and open my original file?
+
+## What I would improve
+
+Next time I’d record a SHA-256 hash of `proof.txt` before running Sysprep and compare it with the hash of the restored file. In this run I opened the file and read the original message. Comparing the hashes would also let me check that its contents matched byte for byte.
